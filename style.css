@@ -1,303 +1,259 @@
+/* =========================================================================
+   IMAGINE CITY — MAIN STYLESHEET (style.css)
+   ========================================================================= */
+
 :root {
-  --city-saturation: 0%;
-  --glow-color: rgba(103, 232, 249, 0.85);
+  --font-main: 'Prompt', 'Kanit', sans-serif;
+  --font-display: 'Cinzel Decorative', 'Prompt', serif;
+  --color-wipe: 0%;
 }
 
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  font-family: 'Prompt', 'Kanit', sans-serif;
+  font-family: var(--font-main);
   background-color: #07080d;
-  color: #f8fafc;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
+  color: #f1f5f9;
 }
 
-/* ==========================================================================
-   1. STAGE COLOR & ATMOSPHERE TRANSITION
-   ========================================================================== */
-.stage-grayscale-layer {
-  filter: grayscale(100%) brightness(0.6) contrast(1.15);
+/* Custom Scrollbar for Story Panel & Modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
 }
 
-.stage-color-layer {
-  clip-path: inset(0 calc(100% - var(--city-saturation)) 0 0);
-  transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* =========================================================================
+   ATMOSPHERIC OVERLAYS & TEXTURES
+   ========================================================================= */
 
 .film-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
-  background-size: 3px 3px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+  animation: grainShift 0.7s steps(2) infinite;
 }
 
-@keyframes driftUp {
-  0% {
-    transform: translateY(0) translateX(0);
-    opacity: 0.15;
-  }
-  50% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translateY(-90px) translateX(25px);
-    opacity: 0;
-  }
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-2px, 2px); }
+  100% { transform: translate(2px, -1px); }
 }
 
-.particle {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  animation: driftUp linear infinite;
-}
-
-/* ==========================================================================
-   2. GUIDING ORB, TRAVELER & COMPANIONS ANIMATION
-   ========================================================================== */
-@keyframes floatOrb {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-    box-shadow: 0 0 18px 5px var(--glow-color), 0 0 42px 14px rgba(56, 189, 248, 0.35);
-  }
-  50% {
-    transform: translateY(-9px) scale(1.1);
-    box-shadow: 0 0 28px 8px var(--glow-color), 0 0 60px 18px rgba(167, 243, 208, 0.45);
-  }
-}
-
-.guiding-orb {
-  animation: floatOrb 3.1s ease-in-out infinite;
-}
-
-@keyframes characterBob {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  25% { transform: translateY(-3px) rotate(0.8deg); }
-  50% { transform: translateY(0px) rotate(0deg); }
-  75% { transform: translateY(-3px) rotate(-0.8deg); }
-}
-
-@keyframes strideLeft {
-  0%, 100% { transform: rotate(-10deg); }
-  50% { transform: rotate(12deg); }
-}
-
-@keyframes strideRight {
-  0%, 100% { transform: rotate(12deg); }
-  50% { transform: rotate(-10deg); }
-}
-
-@keyframes cloakBillow {
-  0%, 100% { transform: skewX(0deg) scaleX(1); }
-  50% { transform: skewX(-4deg) scaleX(1.04); }
-}
-
-.char-bob {
-  animation: characterBob 1.9s ease-in-out infinite;
-}
-
-.leg-left {
-  transform-origin: 50% 0%;
-  animation: strideLeft 1.9s ease-in-out infinite;
-}
-
-.leg-right {
-  transform-origin: 50% 0%;
-  animation: strideRight 1.9s ease-in-out infinite;
-}
-
-.cloak-sway {
-  transform-origin: top center;
-  animation: cloakBillow 2.4s ease-in-out infinite;
-}
-
-.char-bob-delay-1 { animation: characterBob 2.0s ease-in-out 0.2s infinite; }
-.char-bob-delay-2 { animation: characterBob 1.85s ease-in-out 0.4s infinite; }
-.char-bob-delay-3 { animation: characterBob 2.1s ease-in-out 0.6s infinite; }
-.char-bob-delay-4 { animation: characterBob 1.95s ease-in-out 0.8s infinite; }
-
-/* ซุ้มประตูเวทีเทศกาลเรืองแสงเมื่อความคืบหน้าใกล้ครบ */
-.festival-arch-awakened svg {
-  filter:
-    drop-shadow(0 0 22px rgba(253, 224, 71, 0.85))
-    drop-shadow(0 0 40px rgba(56, 189, 248, 0.55));
-  transform: scale(1.06);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ==========================================================================
-   3. TITLE SCREEN FLICKER, LANTERN SPOTLIGHT & MENU HOVER
-   ========================================================================== */
-@keyframes eerieFlicker {
-  0%, 12%, 16%, 18%, 38%, 42%, 44%, 74%, 100% {
-    opacity: 1;
-    transform: translateX(0) skewX(0deg);
-    filter: drop-shadow(0 0 18px rgba(103, 232, 249, 0.75));
-  }
-  13%, 15%, 75%, 77% {
-    opacity: 0.12;
-    transform: translateX(-2px) skewX(-1.5deg);
-    filter: drop-shadow(0 0 2px rgba(103, 232, 249, 0.1));
-  }
-  39%, 41% {
-    opacity: 0.03;
-    transform: translateX(2px) skewX(1.8deg);
-    filter: drop-shadow(0 0 0px transparent);
-  }
-  78% {
-    opacity: 1;
-    transform: translateX(1px) skewX(0deg);
-    filter: drop-shadow(0 0 30px rgba(165, 243, 252, 1));
-  }
-}
-
+/* Title Screen Logo Eerie Flicker & Droplet */
 .eerie-logo-flicker {
-  animation: eerieFlicker 10.4s infinite;
-  will-change: opacity, transform, filter;
+  animation: logoFlicker 7s infinite ease-in-out;
 }
 
-@keyframes dropPulse {
-  0%, 12%, 18%, 38%, 44%, 74%, 100% {
-    transform: translateY(0px) scale(1);
-    opacity: 1;
-    filter: drop-shadow(0 0 14px rgba(103, 232, 249, 1));
-  }
-  13%, 15%, 39%, 41%, 75%, 77% {
-    transform: translateY(-2px) scale(0.82);
-    opacity: 0.1;
-    filter: drop-shadow(0 0 2px rgba(103, 232, 249, 0.2));
-  }
-  78% {
-    transform: translateY(-3px) scale(1.18);
-    opacity: 1;
-    filter: drop-shadow(0 0 22px rgba(167, 243, 208, 1));
-  }
+@keyframes logoFlicker {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.15)); }
+  48% { opacity: 0.96; }
+  50% { opacity: 0.78; filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.35)); }
+  52% { opacity: 1; }
+  88% { opacity: 0.92; }
+  90% { opacity: 0.82; }
+  92% { opacity: 1; }
 }
 
 .light-droplet {
-  animation: dropPulse 3.4s ease-in-out infinite;
-  will-change: transform, opacity, filter;
+  animation: dropletPulse 3.2s infinite ease-in-out;
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.8));
 }
 
-.cursor-lantern-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 6;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  background: radial-gradient(
-    240px circle at var(--lx, 50%) var(--ly, 50%),
-    rgba(103, 232, 249, 0.13),
-    rgba(34, 211, 238, 0.04) 45%,
-    transparent 75%
-  );
-}
-
-.lantern-host:hover .cursor-lantern-glow {
-  opacity: 1;
+@keyframes dropletPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.08); }
 }
 
 .indie-menu-item {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, text-shadow 0.25s ease;
 }
 
-.indie-menu-item:hover,
-.indie-menu-item:focus-visible {
-  transform: translateX(10px);
-  color: #7dd3fc;
-  text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+.indie-menu-item:hover {
+  transform: translateX(8px);
+  text-shadow: 0 0 16px rgba(103, 232, 249, 0.45);
 }
 
-/* ==========================================================================
-   4. ENDING CHARACTER SHADOW HALO & BREATHING
-   ========================================================================== */
-@keyframes endingCharBreathe {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-5px) scale(1.015);
-  }
+/* =========================================================================
+   STAGE PANORAMA LAYERS (GRAYSCALE -> FULL COLOR WIPE)
+   ========================================================================= */
+
+.stage-grayscale-layer {
+  background:
+    radial-gradient(circle at 75% 25%, rgba(148, 163, 184, 0.14), transparent 45%),
+    linear-gradient(180deg, #090d16 0%, #111827 52%, #05070c 100%);
+  filter: grayscale(100%) contrast(1.15);
 }
 
-#scenePropOverlay img {
-  position: relative;
-  z-index: 2;
-  animation: endingCharBreathe 4.2s ease-in-out infinite;
-  filter:
-    drop-shadow(0 0 12px rgba(0, 0, 0, 1))
-    drop-shadow(0 0 28px rgba(0, 0, 0, 0.96))
-    drop-shadow(0 0 18px rgba(103, 232, 249, 0.28));
+.stage-color-layer {
+  background:
+    radial-gradient(circle at 70% 25%, rgba(251, 191, 36, 0.32), transparent 50%),
+    radial-gradient(circle at 25% 40%, rgba(34, 211, 238, 0.28), transparent 55%),
+    linear-gradient(180deg, #0f172a 0%, #1e1b4b 48%, #090d16 100%);
+  clip-path: inset(0 calc(100% - var(--color-wipe, 0%)) 0 0);
+  transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.char-dark-aura {
+/* Scene Background Images Transition & Desaturation Filter */
+.scene-bg-img {
+  filter: grayscale(calc(100% - var(--color-wipe, 0%))) brightness(0.75) contrast(1.1);
+  transition: filter 1s ease, opacity 0.7s ease, transform 1.2s ease;
+}
+
+.scene-bg-img.active-scene {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+/* =========================================================================
+   TRAVELER & SPIRIT ORB ANIMATIONS
+   ========================================================================= */
+
+.guiding-orb {
+  box-shadow:
+    0 0 10px #67e8f9,
+    0 0 22px #22d3ee,
+    0 0 40px rgba(34, 211, 238, 0.6);
+  animation: orbFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.12); }
+}
+
+.char-bob {
+  animation: charIdleBob 2.4s ease-in-out infinite;
+}
+
+.char-walking .char-bob {
+  animation: charWalkBob 0.45s ease-in-out infinite;
+}
+
+.char-walking .leg-left {
+  animation: strideLeft 0.45s ease-in-out infinite alternate;
+}
+
+.char-walking .leg-right {
+  animation: strideRight 0.45s ease-in-out infinite alternate;
+}
+
+.cloak-sway {
+  transform-origin: 28px 31px;
+  animation: cloakWind 3s ease-in-out infinite alternate;
+}
+
+@keyframes charIdleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes charWalkBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes strideLeft {
+  0% { transform: rotate(-16deg); }
+  100% { transform: rotate(18deg); }
+}
+
+@keyframes strideRight {
+  0% { transform: rotate(18deg); }
+  100% { transform: rotate(-16deg); }
+}
+
+@keyframes cloakWind {
+  0% { transform: skewX(0deg); }
+  100% { transform: skewX(-4deg); }
+}
+
+/* Floating Ash / Spirit Particles */
+.spirit-particle {
   position: absolute;
-  width: 350px;
-  height: 370px;
   border-radius: 9999px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0.96) 0%,
-    rgba(0, 0, 0, 0.84) 44%,
-    rgba(0, 0, 0, 0.36) 70%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  filter: blur(18px);
-  z-index: 1;
   pointer-events: none;
+  animation: floatUpParticle linear infinite;
 }
 
-/* ==========================================================================
-   5. STORY PANEL, CHOICES, RESPONSIVE & SCROLLBAR
-   ========================================================================== */
-@keyframes slideInRight {
+@keyframes floatUpParticle {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-260px) translateX(25px);
+    opacity: 0;
+  }
+}
+
+/* =========================================================================
+   UI PANELS, CARDS & CHOICE BUTTONS
+   ========================================================================= */
+
+.panel-enter {
+  animation: panelFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes panelFadeUp {
   from {
     opacity: 0;
-    transform: translateX(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
-}
-
-.panel-enter {
-  animation: slideInRight 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .choice-btn {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .choice-btn:hover {
-  transform: translateX(4px);
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(34, 211, 238, 0.14);
 }
 
 .choice-btn:active {
-  transform: scale(0.99);
+  transform: scale(0.985);
 }
 
-@media screen and (max-width: 639px) and (orientation: portrait) {
+/* Ending Character Reveal Card */
+.ending-char-float {
+  animation: endingHeroFloat 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.9));
+}
+
+@keyframes endingHeroFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Mobile Portrait Orientation Warning */
+@media (max-width: 639px) and (orientation: portrait) {
   #rotatePromptBanner {
-    display: flex !important;
+    display: flex;
   }
-}
-
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
-  border-radius: 999px;
 }
